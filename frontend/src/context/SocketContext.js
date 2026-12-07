@@ -34,10 +34,7 @@ export const SocketProvider = ({ children }) => {
         newSocket.close();
       };
     } else {
-      if (socket) {
-        socket.close();
-        setSocket(null);
-      }
+      setSocket(null);
     }
   }, [user]);
 

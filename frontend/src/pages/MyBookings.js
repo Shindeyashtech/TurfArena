@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Clock, MapPin, DollarSign, AlertCircle, CheckCircle, XCircle, Download } from 'lucide-react';
+import { Calendar, Clock, MapPin, AlertCircle, CheckCircle, XCircle, Download } from 'lucide-react';
 import { getMyBookings, cancelBooking } from '../utils/api';
-import { useAuth } from '../context/AuthContext';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 
 const MyBookings = () => {
-  const { user } = useAuth();
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all'); // all, pending, confirmed, completed, cancelled
