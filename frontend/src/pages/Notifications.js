@@ -1,6 +1,6 @@
 // src/pages/Notifications.js - NOTIFICATION SYSTEM
-import React, { useState, useEffect } from 'react';
-import { Bell, Check, Trash2, Trophy, Users, Calendar, DollarSign } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Bell, Check, Trophy, Users, Calendar, DollarSign } from 'lucide-react';
 import { getNotifications, markNotificationRead, markAllNotificationsRead } from '../utils/api';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -12,11 +12,7 @@ const Notifications = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  useEffect(() => {
-    fetchNotifications();
-  }, [filter]);
-
-  const fetchNotifications = async () => {
+  const fetchNotifications = useCallback(async () => {
     try {
       setLoading(true);
       const params = filter === 'unread' ? { unread: true } : {};
@@ -27,7 +23,11 @@ const Notifications = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [filter]);
+
+  useEffect(() => {
+    fetchNotifications();
+  }, [fetchNotifications]);
 
   const handleMarkRead = async (id) => {
     try {

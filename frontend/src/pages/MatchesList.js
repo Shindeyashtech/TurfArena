@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Trophy, Calendar, MapPin, Shield, Plus, Filter } from 'lucide-react';
+import { Trophy, Calendar, MapPin, Shield, Plus } from 'lucide-react';
 import { getMatches } from '../utils/api';
 import { useAuth } from '../context/AuthContext';
 
@@ -15,11 +15,7 @@ const MatchesList = () => {
     view: 'all' // all, upcoming, live, completed
   });
 
-  useEffect(() => {
-    fetchMatches();
-  }, [filters]);
-
-  const fetchMatches = async () => {
+  const fetchMatches = useCallback(async () => {
     try {
       setLoading(true);
       const params = { ...filters };
@@ -43,7 +39,11 @@ const MatchesList = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [filters]);
+
+  useEffect(() => {
+    fetchMatches();
+  }, [fetchMatches]);
 
   const getStatusColor = (status) => {
     switch (status) {

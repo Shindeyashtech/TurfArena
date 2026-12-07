@@ -1,5 +1,5 @@
 // src/pages/Chat.js - CHAT MODULE
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { MessageSquare, Send, Search, Users } from 'lucide-react';
 import { getMyChats, getChatMessages, sendMessage } from '../utils/api';
 import { useSocket } from '../context/SocketContext';
@@ -13,6 +13,12 @@ const Chat = () => {
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
+
+  const handleNewMessage = useCallback((data) => {
+    if (data.chatId === selectedChat?._id) {
+      setMessages(prev => [...prev, data.message]);
+    }
+  }, [selectedChat]);
 
   useEffect(() => {
     fetchChats();
@@ -34,7 +40,7 @@ const Chat = () => {
         }
       };
     }
-  }, [selectedChat, socket]);
+  }, [selectedChat, socket, handleNewMessage]);
 
   const fetchChats = async () => {
     try {
@@ -54,12 +60,6 @@ const Chat = () => {
       setMessages(res.data.messages);
     } catch (error) {
       console.error('Error fetching messages:', error);
-    }
-  };
-
-  const handleNewMessage = (data) => {
-    if (data.chatId === selectedChat?._id) {
-      setMessages(prev => [...prev, data.message]);
     }
   };
 
