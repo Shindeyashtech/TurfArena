@@ -1,7 +1,7 @@
 // ============================================
 // src/pages/Leaderboard.js
 // ============================================
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Trophy, Award, Target, Zap } from 'lucide-react';
 import { getLeaderboard } from '../utils/api';
 
@@ -10,11 +10,7 @@ const Leaderboard = () => {
   const [players, setPlayers] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchLeaderboard();
-  }, [leaderboardType]);
-
-  const fetchLeaderboard = async () => {
+  const fetchLeaderboard = useCallback(async () => {
     try {
       setLoading(true);
       const res = await getLeaderboard({ type: leaderboardType });
@@ -24,7 +20,11 @@ const Leaderboard = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [leaderboardType]);
+
+  useEffect(() => {
+    fetchLeaderboard();
+  }, [fetchLeaderboard]);
 
   const leaderboardTypes = [
     { value: 'rating', label: 'Overall Rating', icon: Trophy },

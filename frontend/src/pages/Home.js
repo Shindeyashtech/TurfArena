@@ -1,9 +1,9 @@
 // src/pages/Home.js
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Trophy, MapPin, Users, TrendingUp, 
-  Calendar, Star, Shield, Zap 
+import {
+  Trophy, MapPin, Users,
+  Calendar, Star, Shield, Zap
 } from 'lucide-react';
 import { getTurfs, getMatches, getLeaderboard } from '../utils/api';
 
@@ -12,11 +12,7 @@ const Home = () => {
   const [upcomingMatches, setUpcomingMatches] = useState([]);
   const [topPlayers, setTopPlayers] = useState([]);
 
-  useEffect(() => {
-    fetchHomeData();
-  }, []);
-
-  const fetchHomeData = async () => {
+  const fetchHomeData = useCallback(async () => {
     try {
       const [turfsRes, matchesRes, leaderboardRes] = await Promise.all([
         getTurfs({ sort: 'rating', limit: 3 }),
@@ -30,7 +26,11 @@ const Home = () => {
     } catch (error) {
       console.error('Error fetching home data:', error);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    fetchHomeData();
+  }, [fetchHomeData]);
 
   const features = [
     {

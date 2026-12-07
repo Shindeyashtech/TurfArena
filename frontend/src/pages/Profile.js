@@ -1,6 +1,6 @@
 // src/pages/Profile.js - PLAYER STATS AND ACHIEVEMENTS
-import React, { useState, useEffect } from 'react';
-import { User, Trophy, Target, Zap, Award, Edit, TrendingUp } from 'lucide-react';
+import React, { useState } from 'react';
+import { Trophy, Target, Zap, Award, Edit, TrendingUp } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 

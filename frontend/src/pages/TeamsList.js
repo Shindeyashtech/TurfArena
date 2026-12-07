@@ -25,10 +25,6 @@ const TeamsList = () => {
     return () => clearTimeout(timer);
   }, [filters]);
 
-  useEffect(() => {
-    fetchTeams();
-  }, [debouncedFilters]);
-
   const fetchTeams = useCallback(async () => {
     try {
       setLoading(true);
@@ -42,6 +38,10 @@ const TeamsList = () => {
       setLoading(false);
     }
   }, [debouncedFilters, user]);
+
+  useEffect(() => {
+    fetchTeams();
+  }, [fetchTeams]);
 
   if (loading) {
     return (

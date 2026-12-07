@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
-import { Trophy, Calendar, MapPin, Users, Target, Zap, Clock } from 'lucide-react';
+import { Trophy, Calendar, MapPin, Users, Clock } from 'lucide-react';
 import { useSocket } from '../context/SocketContext';
 import axios from 'axios';
 
@@ -9,10 +9,6 @@ const MatchDetails = () => {
   const socket = useSocket();
   const [match, setMatch] = useState(null);
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchMatchDetails();
-  }, [id]);
 
   useEffect(() => {
     if (socket && match) {
@@ -26,7 +22,7 @@ const MatchDetails = () => {
     }
   }, [socket, match]);
 
-  const fetchMatchDetails = async () => {
+  const fetchMatchDetails = useCallback(async () => {
     try {
       const res = await axios.get(`/api/matches/${id}`);
       setMatch(res.data.match);
@@ -35,7 +31,11 @@ const MatchDetails = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
+
+  useEffect(() => {
+    fetchMatchDetails();
+  }, [fetchMatchDetails]);
 
   const handleScoreUpdate = (data) => {
     setMatch(prev => ({
